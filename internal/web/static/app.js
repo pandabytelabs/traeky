@@ -56,8 +56,13 @@ let currentLocale = localStorage.getItem("traeky:locale") || (browserLocale === 
 if (!SUPPORTED_LOCALES.includes(currentLocale)) currentLocale = FALLBACK_LOCALE;
 document.documentElement.lang = currentLocale;
 
+// The server adds the build key to app.js (?v=…); the locale files carry the
+// same key, so a cached copy from an older build is never used.
+const ASSET_VERSION = new URL(import.meta.url).searchParams.get("v") || "";
+
 async function loadLocaleFile(locale) {
-  const res = await fetch(`/locales/${locale}.json`, { cache: "force-cache" });
+  const url = ASSET_VERSION ? `/locales/${locale}.json?v=${encodeURIComponent(ASSET_VERSION)}` : `/locales/${locale}.json`;
+  const res = await fetch(url, { cache: ASSET_VERSION ? "force-cache" : "no-cache" });
   if (!res.ok) throw new Error(`Locale ${locale} could not be loaded`);
   return res.json();
 }
