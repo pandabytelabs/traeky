@@ -499,5 +499,7 @@
   "cloud_version_mismatch": "Dashboard-Version {dashboard} ist nicht mit Cloud-Version {cloud} kompatibel. Aktualisiere Dashboard und Cloud auf dieselbe Version.",
   "cloud_commit_mismatch": "Dashboard-Commit ist nicht mit diesem Cloudserver kompatibel. Aktualisiere Dashboard und Cloud auf denselben Build oder deaktiviere den strikten Commit-Abgleich am Cloudserver.",
   "cloud_terms_reaccept_required": "Cloudserver-Bedingungen/Disclaimer haben sich geändert. Bitte teste den Cloudserver und akzeptiere die aktuellen Bedingungen erneut.",
-  "cloud_revision": "Cloud-Revision"
+  "cloud_revision": "Cloud-Revision",
+  "shutdown_banner_title": "Traeky wird eingestellt",
+  "shutdown_banner_body": "Am {date} gehen dieses Dashboard und der zugehörige Cloud-Dienst offline. Die dort gespeicherten Cloud-Backups werden danach gelöscht. Exportiere bis dahin deine Transaktionen und Reports als CSV oder PDF unter „{section}“."
 }

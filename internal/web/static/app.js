@@ -93,10 +93,11 @@ async function loadAppInfo() {
       commit: String(info.commit || '').trim(),
       commit_short: normalizeCommitShort(info.commit_short || info.commitShort || info.commit || ''),
       privacy_policy_url: normalizeExternalLegalURL(info.privacy_policy_url || info.privacyPolicyUrl || ''),
-      imprint_url: normalizeExternalLegalURL(info.imprint_url || info.imprintUrl || '')
+      imprint_url: normalizeExternalLegalURL(info.imprint_url || info.imprintUrl || ''),
+      shutdown_date: normalizeShutdownDate(info.shutdown_date)
     };
   } catch {
-    appInfo = { version: APP_VERSION, commit: '', commit_short: '', privacy_policy_url: '', imprint_url: '' };
+    appInfo = { version: APP_VERSION, commit: '', commit_short: '', privacy_policy_url: '', imprint_url: '', shutdown_date: '' };
   }
 }
 
@@ -156,7 +157,7 @@ function createLockedSession(activeAccountID = "") {
 }
 
 let session = createLockedSession();
-let appInfo = { version: APP_VERSION, commit: "", commit_short: "", privacy_policy_url: "", imprint_url: "" };
+let appInfo = { version: APP_VERSION, commit: "", commit_short: "", privacy_policy_url: "", imprint_url: "", shutdown_date: "" };
 function currentAppVersion() {
   return String(appInfo.version || APP_VERSION).trim().replace(/^v/i, '') || APP_VERSION;
 }
@@ -2260,6 +2261,7 @@ function renderAuth() {
     <main class="auth-layout compact-auth">
       <section class="auth-intro">
         <div class="brand"><img src="/icon.svg" alt=""/> Traeky</div>
+        ${renderShutdownBanner()}
         <div class="hero-copy">
           <div class="eyebrow">${t('auth_eyebrow')}</div>
           <h1>${t('auth_title')}</h1>
@@ -2669,6 +2671,7 @@ function renderDashboard() {
         ${renderSidebarLegalFooter()}
       </aside>
       <main class="main">
+        ${renderShutdownBanner()}
         <div class="topbar">
           <div><h2>${sectionTitle(session.route)}</h2><p>${t('last_change')}: ${fmtDate(d.updated_at)} · ${t('active_profile')}: ${escapeHTML(activeTxProfile(d).name)}</p></div>
           <div class="btn-row topbar-actions">
@@ -2737,6 +2740,20 @@ function appVersionLabel() {
   const version = currentAppVersion();
   const commit = normalizeCommitShort(appInfo.commit_short || appInfo.commitShort || appInfo.commit || '');
   return `v${version}${commit ? ` (${commit})` : ''}`;
+}
+
+function normalizeShutdownDate(value) {
+  const raw = String(value || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) return '';
+  const parsed = new Date(`${raw}T00:00:00Z`);
+  return Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== raw ? '' : raw;
+}
+
+function renderShutdownBanner() {
+  const raw = normalizeShutdownDate(appInfo.shutdown_date);
+  if (!raw) return '';
+  const date = new Date(`${raw}T00:00:00Z`).toLocaleDateString(localeTag(), { timeZone: 'UTC', dateStyle: 'long' });
+  return `<section class="notice danger shutdown-banner" role="region" aria-labelledby="shutdown-banner-title"><strong id="shutdown-banner-title">${escapeHTML(t('shutdown_banner_title'))}</strong><p>${escapeHTML(t('shutdown_banner_body', { date, section: t('nav_import') }))}</p></section>`;
 }
 
 function renderSidebarLegalFooter() {
