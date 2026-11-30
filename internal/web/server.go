@@ -131,7 +131,12 @@ func serveIndex(w http.ResponseWriter, r *http.Request, sub fs.FS, ck string) {
 		http.Error(w, "not found", http.StatusNotFound)
 		return
 	}
-	html := strings.ReplaceAll(string(data), `src="/app.js"`, `src="/app.js?v=`+ck+`"`)
+	// The build key also travels to the stylesheet and, through app.js's own
+	// URL, to the locale files: after an update the browser fetches them anew
+	// instead of keeping old texts from its cache.
+	v := url.QueryEscape(ck)
+	html := strings.ReplaceAll(string(data), `src="/app.js"`, `src="/app.js?v=`+v+`"`)
+	html = strings.ReplaceAll(html, `href="/styles.css"`, `href="/styles.css?v=`+v+`"`)
 	_, _ = w.Write([]byte(html))
 }
 

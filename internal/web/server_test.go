@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 )
 
@@ -107,5 +108,18 @@ func TestAppInfoShutdownDate(t *testing.T) {
 				t.Fatalf("shutdown_date = %v, want %q", got, tc.want)
 			}
 		})
+	}
+}
+
+func TestIndexVersionsAssets(t *testing.T) {
+	mux := http.NewServeMux()
+	RegisterWithConfig(mux, slog.New(slog.NewTextHandler(io.Discard, nil)), Config{Version: "2.1.2", Commit: "abcdef1234567890"})
+	rr := httptest.NewRecorder()
+	mux.ServeHTTP(rr, httptest.NewRequest(http.MethodGet, "/", nil))
+	body := rr.Body.String()
+	for _, want := range []string{`src="/app.js?v=abcdef1"`, `href="/styles.css?v=abcdef1"`} {
+		if !strings.Contains(body, want) {
+			t.Fatalf("index lacks %s:\n%s", want, body)
+		}
 	}
 }
