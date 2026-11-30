@@ -69,6 +69,7 @@ func main() {
 			Commit:           appCommit,
 			PrivacyPolicyURL: env("TRAEKY_DASHBOARD_PRIVACY_POLICY_URL", env("TRAEKY_APP_PRIVACY_POLICY_URL", env("TRAEKY_PRIVACY_POLICY_URL", ""))),
 			ImprintURL:       env("TRAEKY_DASHBOARD_IMPRINT_URL", env("TRAEKY_APP_IMPRINT_URL", env("TRAEKY_IMPRINT_URL", ""))),
+			ShutdownDate:     env("TRAEKY_DASHBOARD_SHUTDOWN_DATE", ""),
 		})
 	case "cloud":
 		// Cloud-only mode registers only the health endpoint plus the Cloud API below.

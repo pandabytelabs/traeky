@@ -15,6 +15,8 @@ services:
       # Optional: dashboard/app legal links shown in the compact side-panel footer card.
       # TRAEKY_DASHBOARD_PRIVACY_POLICY_URL: "https://traeky.example.org/privacy"
       # TRAEKY_DASHBOARD_IMPRINT_URL: "https://traeky.example.org/imprint"
+      # Optional: shows a discontinuation banner with this date (YYYY-MM-DD) on every page.
+      # TRAEKY_DASHBOARD_SHUTDOWN_DATE: "2026-12-31"
     read_only: true
     tmpfs:
       - /tmp

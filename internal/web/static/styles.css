@@ -348,10 +348,12 @@ select {
   min-width: 22px;
 }
 
-/* Keep the sign-in area compact on large screens. */
-.compact-auth {
-  min-height: 100vh;
-  grid-template-columns: minmax(260px, .82fr) minmax(320px, 430px);
+/* Keep the sign-in area compact on large screens. Smaller screens use the
+   single column from the 1180px breakpoint above; this rule comes later in the
+   file and would otherwise override it and force sideways scrolling. */
+.compact-auth { min-height: 100vh; }
+@media (min-width: 1181px) {
+  .compact-auth { grid-template-columns: minmax(260px, .82fr) minmax(320px, 430px); }
 }
 .auth-card-compact {
   max-height: calc(100vh - 64px);
@@ -600,4 +602,13 @@ select {
   border: 0;
   border-top: 1px solid var(--line);
   margin: 18px 0;
+}
+
+.shutdown-banner { margin-bottom: 20px; }
+.shutdown-banner strong { display: block; color: #fff; }
+.shutdown-banner p { margin: 6px 0 0; color: inherit; }
+/* Four sign-in tabs do not fit side by side on phones; wrap instead of cutting the last one off. */
+@media (max-width: 720px) {
+  .auth-card .tabs { flex-wrap: wrap; gap: 4px; }
+  .auth-card .tab-btn { flex: 1 1 auto; }
 }

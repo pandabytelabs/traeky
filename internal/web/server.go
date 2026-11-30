@@ -9,6 +9,7 @@ import (
 	"net/url"
 	"path"
 	"strings"
+	"time"
 
 	"github.com/pandabytelabs/traeky/internal/buildinfo"
 )
@@ -32,6 +33,8 @@ type Config struct {
 	Commit           string
 	PrivacyPolicyURL string
 	ImprintURL       string
+	// ShutdownDate (YYYY-MM-DD) shows a discontinuation banner in the dashboard.
+	ShutdownDate string
 }
 
 type appInfoResponse struct {
@@ -40,6 +43,7 @@ type appInfoResponse struct {
 	CommitShort      string `json:"commit_short,omitempty"`
 	PrivacyPolicyURL string `json:"privacy_policy_url,omitempty"`
 	ImprintURL       string `json:"imprint_url,omitempty"`
+	ShutdownDate     string `json:"shutdown_date,omitempty"`
 }
 
 func Register(mux *http.ServeMux, logger *slog.Logger) {
@@ -53,6 +57,10 @@ func RegisterWithConfig(mux *http.ServeMux, logger *slog.Logger, cfg Config) {
 	}
 	fileServer := http.FileServer(http.FS(sub))
 	ck := cacheKey(cfg.Version, cfg.Commit)
+	shutdownDate := normalizeShutdownDate(cfg.ShutdownDate)
+	if shutdownDate == "" && strings.TrimSpace(cfg.ShutdownDate) != "" {
+		logger.Warn("ignoring invalid dashboard shutdown date; expected YYYY-MM-DD", "value", cfg.ShutdownDate)
+	}
 
 	mux.HandleFunc("/api/app/info", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet && r.Method != http.MethodHead {
@@ -67,6 +75,7 @@ func RegisterWithConfig(mux *http.ServeMux, logger *slog.Logger, cfg Config) {
 			CommitShort:      shortCommit(cfg.Commit),
 			PrivacyPolicyURL: normalizePublicURL(cfg.PrivacyPolicyURL),
 			ImprintURL:       normalizePublicURL(cfg.ImprintURL),
+			ShutdownDate:     shutdownDate,
 		})
 	})
 
@@ -150,4 +159,16 @@ func normalizePublicURL(value string) string {
 	parsed.User = nil
 	parsed.Fragment = ""
 	return parsed.String()
+}
+
+func normalizeShutdownDate(value string) string {
+	raw := strings.TrimSpace(value)
+	if raw == "" {
+		return ""
+	}
+	parsed, err := time.Parse(time.DateOnly, raw)
+	if err != nil {
+		return ""
+	}
+	return parsed.Format(time.DateOnly)
 }

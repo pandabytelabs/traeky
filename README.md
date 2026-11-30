@@ -118,6 +118,7 @@ Dashboard settings:
 | --- | --- | --- |
 | `TRAEKY_DASHBOARD_PRIVACY_POLICY_URL` / `TRAEKY_APP_PRIVACY_POLICY_URL` | empty | Privacy Policy URL shown by the dashboard |
 | `TRAEKY_DASHBOARD_IMPRINT_URL` / `TRAEKY_APP_IMPRINT_URL` | empty | Imprint URL shown by the dashboard |
+| `TRAEKY_DASHBOARD_SHUTDOWN_DATE` | empty | Date (`YYYY-MM-DD`) on which this instance goes offline; shows a discontinuation banner with an export reminder on every page. Invalid values are ignored and logged |
 
 Cloud settings:
 
