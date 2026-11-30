@@ -1,5 +1,5 @@
 const APP_VERSION = "dev";
-const ACCOUNT_TERMS_VERSION = "community-disclaimer-v1";
+const ACCOUNT_TERMS_VERSION = "community-disclaimer-v2";
 const CLOUD_API_PREFIX = "/api/v1";
 // Cloud access proof versions. v1 is the legacy origin-independent proof, v2 is
 // bound to the target server's origin. See cloudAuthProof().

@@ -19,9 +19,9 @@ import (
 
 const apiBasePath = "/api/v1/"
 
-const defaultTermsVersion = "2026-05-02-default-no-warranty"
+const defaultTermsVersion = "2026-11-30-default"
 const defaultTermsTitle = "Traeky Cloud Server Disclaimer"
-const defaultTermsBody = "This Traeky Cloud server stores client-side encrypted vault payloads only. The server operator cannot decrypt, recover, validate, tax-review, or guarantee the contents of any vault. Use is at your own risk. To the maximum extent permitted by applicable law, the server operator provides the service as is and as available, without warranties or guarantees of availability, durability, correctness, fitness for a particular purpose, non-infringement, data retention, support, or compatibility. The server operator is not liable for direct, indirect, incidental, consequential, special, punitive, business, tax, accounting, regulatory, data-loss, profit-loss, service-interruption, or security damages arising from use or inability to use the service. Users remain solely responsible for backups, recovery phrases, legal and tax compliance, security of endpoints and devices, and evaluating whether the service is suitable for private, commercial, corporate, or other use."
+const defaultTermsBody = "This Traeky Cloud server stores client-side encrypted vault payloads only. The server operator cannot decrypt, recover, validate or tax-review the contents of any vault and does not promise that the service is available or that data is kept.\n\nBack up: Make your own backups regularly and keep your recovery phrase safe; without it, nobody can restore your data. Data of inactive vaults may be deleted after the retention period this server states.\n\nTraeky and this service are not financial, tax or legal advice. Check all data and reports before you use them.\n\nLiability: The server operator is liable without limitation for intent and gross negligence, for injury to life, body or health, under a guarantee given, for fraudulently concealed defects and under mandatory product liability law. For slight negligence, the server operator is liable only for the breach of essential obligations and only for typical, foreseeable damage. Mandatory consumer rights remain unaffected."
 
 func NormalizeTerms(terms Terms) Terms {
 	version := strings.TrimSpace(terms.Version)
